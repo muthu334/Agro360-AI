@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+artifacts/
+.env
+*.token
+.qai_hub/
+.qai-hub/
