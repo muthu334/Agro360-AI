@@ -1,0 +1,9 @@
+# Evidence and provenance
+
+These records were supplied by the project user on 15 December 2026. They are not independently authenticated here. Sources are public government portals; the cleaned data preserve original quantities. Review the source terms/attribution before public redistribution.
+
+- `erode_maize_kharif.csv`: DES Area, Production & Yield report, Tamil Nadu / Erode / Maize / Kharif. Area hectares; production tonnes. 19 comparable nonmissing years (1998–1999 to 2022–2023, with gaps); 2005–2006 omitted because production was missing. Source: https://data.desagri.gov.in/website/crops-report-district-level-web . Yield kg/acre = production tonnes × 1000 / area ha × 0.40468564224. The holdout consists of 2018–2022 start years, and the refit projection is for 2023–2024, not 2026.
+- `tamil_nadu_mandi_2026-12-15.csv`: 4,904 Tamil Nadu rows from the user's 6,180-row AGMARKNET export. Modal prices interpreted as INR/quintal; divide by 100 for INR/kg. Source: https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi . One date only; no real historical price forecast. Example: tomato Local/Local at Sathiyamagalam(Uzhavar Sandhai ) = ₹27.50/kg reported wholesale modal price.
+- Four WebP files: user-supplied Qualcomm AI Hub screenshots of performance metrics and layer placement, with no API token. Price model job j5wj98l4g (synthetic prices/random inputs); Maize job jpejvl8v5 (real historical training, five historical feature inputs). Screenshots are evidence of cloud model tests only.
+
+Recorded Maize NPU outputs (kg/acre, chronological order): 2736.0002, 2838.0002, 2938.0002, 3040.0002, 3140.0002. `benchmark.py` recomputes the MAE against the original full-precision yields. No current cloud connection or credentials are required for this replay.

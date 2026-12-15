@@ -1,0 +1,5 @@
+# v5 verification
+
+Automated regression suite: 38 tests discovered; 37 passed, 1 skipped (actual local ONNX test; dependencies unavailable here). Existing unit tests reported SQLite ResourceWarnings, but no failed assertions. JavaScript syntax checks passed. The existing standalone exports and cloud QNN results were verified on the user's devices as shown in SNAPDRAGON.md; the newly integrated ONNX path still requires a laptop test. This environment cannot install ONNX or ONNX Runtime (no available distributions). No live QNN request, actual browser session, or Windows installer execution performed here.
+
+13 HTTP smoke checks passed: HTML, five static assets, info/profile/market, benchmark, recorded market, forecast, yield history. Installer preservation and backup tested with a temporary mock directory (not on Windows). Browser-side integration remains to be checked on user's laptop. MAE recomputation 611.0593 local vs 610.9936 recorded NPU, baseline 856.1962; max delta 0.7213. The snapshot returned ₹27.50/kg and declined to forecast from one day.

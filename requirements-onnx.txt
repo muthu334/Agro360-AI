@@ -1,0 +1,3 @@
+# Optional local model inference; existing Intel installation already has these.
+onnx>=1.16,<2
+onnxruntime>=1.18,<2
