@@ -1,4 +1,6 @@
-# Snapdragon evidence — v5.0
+# Snapdragon evidence for Agro360 AI v6.0
+
+The v6 dashboard reuses the recorded v5 model benchmarks. The automation upgrade did not introduce a new cloud benchmark.
 
 The two exported Ridge models were tested via Qualcomm AI Hub Workbench on Snapdragon X Elite CRD (Windows 11, SC8380XP), 15 December 2026. The complete dashboard was not deployed on Snapdragon. The Intel laptop uses local CPU inference. Cloud tests used QNN EP 2.5.0 and ONNX Runtime 1.30.0 (per screenshots). No CPU-to-NPU speedup or end-to-end latency claim.
 
@@ -28,6 +30,6 @@ python export_price_onnx.py
 python export_maize_onnx.py
 ```
 
-Do not share AI Hub tokens or store credentials in the repository. The optional cloud SDK (`qai-hub`) is not required to run v5. For future ARM64 deployment install a supported native runtime/QNN stack following official docs, and verify operator placement, numeric parity, and whole-app behavior. Cloud evidence is not proof of native application deployment.
+Do not share AI Hub tokens or store credentials in the repository. The optional cloud SDK (`qai-hub`) is not required to run v6. For future ARM64 deployment install a supported native runtime/QNN stack following official docs, and verify operator placement, numeric parity, and whole-app behavior. Cloud evidence is not proof of native application deployment.
 
 References: https://aihub.qualcomm.com/ and https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html

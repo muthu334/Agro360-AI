@@ -3,8 +3,14 @@ import datetime as dt, json, sqlite3, urllib.request, urllib.parse, re
 from pathlib import Path
 import engine, maintenance
 DB=Path(__file__).resolve().parent/'data'/'farm.sqlite3'
+from contextlib import contextmanager, closing
+
+@contextmanager
 def connect():
- DB.parent.mkdir(exist_ok=True); c=sqlite3.connect(DB); c.execute('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)'); return c
+    DB.parent.mkdir(exist_ok=True)
+    with closing(sqlite3.connect(DB)) as c, c:
+        c.execute('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+        yield c
 def get(key):
  with connect() as c:
   r=c.execute('SELECT value FROM settings WHERE key=?',(key,)).fetchone(); return json.loads(r[0]) if r else None
