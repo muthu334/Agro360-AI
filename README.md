@@ -24,8 +24,8 @@ The dashboard runs on the **local CPU**. Qualcomm AI Hub profiled two exported m
 
 | Harvest & profit | Buyer marketplace |
 | --- | --- |
-| ![Five-acre tomato plan with 39,904.75 kg saleable and ₹59,857.13 estimated selling cost](docs/images/harvest.webp) | ![Buyer matches for a January listing showing ₹30 per kg less ₹2 transport](docs/images/buyers.webp) |
-| The planner labels the source of the yield estimate. The farmer can edit the selling rate. | A separate published listing shows the best eligible offer and the quantity the buyer can take. |
+| ![Five-acre tomato plan with 39,904.75 kg saleable and ₹59,857.13 estimated selling cost](docs/images/harvest.webp) | ![Local wholesaler at ₹24.50/kg and Chennai Supermarket at ₹24/kg after transport](docs/images/buyers.webp) |
+| The planner labels the source of the yield estimate. The farmer can edit the selling rate. | The wholesaler offers ₹25/kg and the supermarket offers ₹28/kg. After transport, the wholesaler pays ₹0.50/kg more. |
 
 ## Run on Windows
 
@@ -75,19 +75,7 @@ Buyer proceeds deduct transport only. The harvest planner calculates surplus sep
 
 ## System architecture
 
-```mermaid
-flowchart TD
-    UI["Browser · HTML, CSS and JavaScript"] <--> API["Local Python server · app.py"]
-    API <--> DB[("SQLite · farm profile and marketplace")]
-    API --> PLAN["Crop estimates and mixed-crop optimization"]
-    API --> DAILY["Daily guidance and field checks"]
-    WEATHER["Open-Meteo forecast"] --> DAILY
-    PLAN --> HARVEST["Harvest and cost estimates"]
-    HARVEST --> DRAFT["Draft listing and buyer ranking"]
-    DB --> DRAFT
-    API --> BENCH["Benchmark comparison"]
-    RECORDS["Saved Qualcomm AI Hub outputs"] --> BENCH
-```
+![The browser connects to a local Python server for daily guidance, crop planning, harvest estimates and buyer matching. SQLite stores farm and marketplace data.](docs/images/architecture.png)
 
 **Technology stack** — Python 3.12, SQLite, NumPy, scikit-learn, SciPy, HTML, CSS and JavaScript. Optional ONNX Runtime runs selected models on CPU and checks results against scikit-learn. The app falls back to scikit-learn when needed.
 
