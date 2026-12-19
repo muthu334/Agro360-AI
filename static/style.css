@@ -10,3 +10,5 @@ main{min-width:0}.panel,.metrics article{min-width:0;overflow-wrap:anywhere}#mix
 .flowbox{padding:13px 16px;border:1px solid #c7dfcf;border-left:4px solid #28704a;background:#eff8f1;color:#1d4933;border-radius:9px;margin:10px 0 16px;overflow-wrap:anywhere;font-size:14px}
 .flowbox ul{margin:5px 0;padding-left:20px}.flowbox button{margin:5px}
 #draftBest .flowbox{padding:4px 0;border:0;margin:0}
+.watch{margin:18px 0;padding:16px 18px;border-left:4px solid #267452;border-radius:8px;background:#f2f8f3;color:#183b30}
+.watch h3{margin:6px 0;font-size:1.18rem}.watch summary{font-weight:600;cursor:pointer}.watch table{width:100%;font-size:.9rem;margin-top:8px}.watch td,.watch th{text-align:left;padding:8px 5px;white-space:nowrap}.watch strong{color:#775005}.watch a{color:#185c43}

@@ -1,20 +1,33 @@
-# Agro360 AI v6.0
+# Agro360 AI v6.1
 
 **Smart Agriculture & Crop Management · Snapdragon Global Hackathon 2026**
+
+[Presentation PDF](docs/Agro360_AI.pdf) · [Download the captioned walkthrough (1 min 52 sec)](https://raw.githubusercontent.com/muthu334/Agro360-AI/main/docs/Agro360_demo.mp4) · [Disease watch and tests](SCOUTING.md)
+
+Muthu Palaniappan M, Bannari Amman Institute of Technology
 
 A tomato buyer offers ₹28/kg. Another offers ₹26/kg. Which one pays the farmer more? With transport costs of ₹4/kg and ₹1/kg respectively, **the ₹26 offer leaves the farmer ₹1 more per kg**.
 
 Agro360 AI connects crop planning, daily field checks, harvest estimates and buyer comparison in one local application. Farmers can follow a plan from acreage to saleable kilograms and see how costs change the decision.
 
-[Run on Windows](#run-on-windows) · [Try the demo](#try-the-demo) · [Snapdragon results](#snapdragon-results) · [44 passing Windows tests](TEST_RESULTS_V6.md)
+[Run on Windows](#run-on-windows) · [Try the demo](#try-the-demo) · [Snapdragon results](#snapdragon-results) · [51 of 51 Windows tests passed](#verification)
 
 The dashboard runs on the **local CPU**. Qualcomm AI Hub profiled two exported models on a cloud Snapdragon X Elite. Buyers and reservations are simulated. No orders, payments or messages leave the app.
+
+## Three decisions to watch in the demo
+
+- **00:08 · What fits the water budget?** Reducing the available water from 12 to 8 million litres changes the five-acre plan. The second plan leaves 1.28 acres unused.
+- **00:24 · When should I inspect tomato leaves?** With a saved location, **My farm today** checks up to seven forecast days and refreshes hourly while the daily page is open. **Cultivation alerts** lets a reviewer change the weather offline and see the inspection priority and water estimate change.
+- **00:56 · Which buyer qualifies?** A simulated offer leaves ₹28/kg after transport. A ₹29/kg minimum excludes it. A ₹27/kg minimum brings it back. For 10,000 kg the estimated proceeds are ₹2,80,000.
+
+**Where the weather comes from.** Open-Meteo supplies forecast temperature, precipitation, humidity and reference evapotranspiration. The dashboard uses peak humidity and daily precipitation to flag inspection days. Temperature can trigger a separate heat alert. [A proposed field station](SENSOR_ROADMAP.md) would compare forecasts with local measurements. No physical station is connected.
 
 ## What the farmer can do
 
 | Decision | How Agro360 helps |
 | --- | --- |
 | What needs attention today? | Reuses the saved farm profile to show forecast-based water estimates, crop age, field checks and approaching maturity. |
+| When should I inspect leaves? | The v6.1 disease watch uses a shared weather rule, crop-specific symptom guides and today’s leaf-spot report. |
 | What can I grow within my budget? | Compares crops and uses linear programming to allocate land under budget, water and crop-share limits. Land can remain unused. |
 | How much can I sell? | Transfers eligible crop estimates to the harvest planner, applies harvest losses and calculates selling costs per saleable kg or from a manual total. |
 | What if the price changes? | Shows estimated surplus, break-even price and scenarios with prices 20% lower or higher. |
@@ -42,6 +55,24 @@ Open [127.0.0.1:8766](http://127.0.0.1:8766) if the browser does not open automa
 Use a trusted computer. Package installation and live weather forecasts require internet access. The simulated marketplace and recorded benchmark run locally without a cloud account or field hardware.
 
 ## Try the demo
+
+### Check the disease watch
+
+To reproduce the screenshots offline, open **Cultivation alerts** and select Tomato. Enter 5 acres, 31 °C maximum temperature, 4.21 mm/day reference ET0, 1.1 crop coefficient and 0.8 irrigation efficiency. Keep these inputs fixed.
+
+1. Enter **84% maximum humidity and 5 mm rain**. Click **Screen conditions**. Expect **Inspect** and an illustrative water estimate of **28,606 L**.
+2. Change humidity to **60%** and rain to **0 mm**. Click **Screen conditions** again. Expect **Routine** and **1,17,131 L**.
+3. For a separate heat check, raise the temperature to **35 °C**. The heat alert appears while the dry-day disease watch remains routine.
+
+Rain lowers the estimated water deficit. Humidity affects the scouting flag. The water calculation assumes 70% effective rainfall and omits soil storage. The figures are examples for comparing scenarios.
+
+#### Tomato scouting comparison on Windows
+
+| 84% peak humidity and 5 mm rain | 60% peak humidity and 0 mm rain |
+| --- | --- |
+| ![Inspect, 1 of 1 flagged](docs/images/watch-wet.webp) | ![Routine, 0 of 1 flagged](docs/images/watch-dry.webp) |
+
+The crop guide stays on early blight in both cases. The weather changes the inspection priority. Neither result establishes whether plants have the disease.
 
 ### 1. Transfer a crop plan
 
@@ -94,7 +125,9 @@ The price profile used synthetic history and random inputs. It demonstrates mode
 
 ## Verification
 
-The [Windows test run on 18 December 2026](TEST_RESULTS_V6.md) passed **44 of 44 tests**, including ONNX Runtime CPU, buyer deadlines, minimum net prices, partial reservations and overbooking checks.
+**Windows, 19 December 2026.** All 51 v6.1 tests passed in 1.028 seconds, including the ONNX Runtime CPU test. The separate development run passed 50 tests and skipped one optional ONNX test. [Verification notes](SCOUTING.md)
+
+The v6.0 [Windows test run on 18 December 2026](TEST_RESULTS_V6.md) passed **44 of 44 tests**, including ONNX Runtime CPU, buyer deadlines, minimum net prices, partial reservations and overbooking checks.
 
 To include the optional ONNX test, run these commands from the project folder after the initial installation.
 

@@ -67,6 +67,7 @@ def forecast(d):
   i=len(hist); p=max(.01,float(final_runner.predict([[*hist[-7:],math.sin(i*2*math.pi/7),math.cos(i*2*math.pi/7)]])[0])); hist.append(p); result.append({'date':str(seq[-1][0]+dt.timedelta(days=j+1)),'price':round(p,2)})
  return {'source':'User-imported CSV (not independently verified)' if text.strip() else 'SYNTHETIC demo prices (not actual mandi data)','history':[{'date':str(day),'price':v} for day,v in seq[-42:]],'forecast':result,'mae':round(mae,2),'baseline_mae':round(baseline,2),'test_points':len(y)-split,'inference':{'holdout':holdout_backend,'forecast':final_runner.report()},'method':'Ridge regression, 7-day lags; chronological one-step holdout; recursive future predictions','warning':'Holdout error is one-step only; multi-day forecast not validated. Not a guaranteed price.'}
 def risk(d):
+ from scout import outlook
  temp=num(d.get('temp'),0,55,'Temperature'); humidity=num(d.get('humidity'),0,100,'Humidity'); rain=num(d.get('rain'),0,500,'Rain'); et=num(d.get('et'),0,25,'ET0'); kc=num(d.get('kc'),0,2,'Crop coefficient'); eff=num(d.get('eff',.8),.1,1,'Efficiency'); area=num(d.get('area'),.1,10000,'Area'); crop=d.get('crop');
  if crop not in CROPS: raise ValueError('Unknown crop')
  alerts=[]
@@ -75,7 +76,7 @@ def risk(d):
  if rain>=30: alerts.append('Heavy rainfall scenario: inspect drainage and avoid unnecessary irrigation.')
  if not alerts: alerts.append('No screening threshold triggered. Continue routine field scouting; this does not prove crop health.')
  net=max(0,et*kc-rain*.7); gross=net/eff
- return {'alerts':alerts,'net_mm':round(net,2),'gross_mm':round(gross,2),'litres':round(gross*area*4046.8564224),'note':'Illustrative screening rules and water balance; effective rainfall assumed 70%; soil storage not modelled. Not a disease diagnosis or irrigation prescription.'}
+ return {'scouting':outlook(crop,[dict(humidity=humidity,rain=rain)]),'alerts':alerts,'net_mm':round(net,2),'gross_mm':round(gross,2),'litres':round(gross*area*4046.8564224),'note':'Illustrative screening rules and water balance; effective rainfall assumed 70%; soil storage not modelled. Not a disease diagnosis or irrigation prescription.'}
 def profit(d):
  area=num(d.get('area'),.1,10000,'Area'); y=num(d.get('yieldkg'),0,100000,'Yield'); price=num(d.get('price'),0,100000,'Price'); cost=num(d.get('cost'),0,1e8,'Cost'); loss=num(d.get('loss'),0,100,'Loss'); selling=num(d.get('selling'),0,1e10,'Selling cost'); sale=area*y*(1-loss/100); total=area*cost+selling; revenue=sale*price
  return dict(production=round(area*y,2),saleable=round(sale,2),revenue=round(revenue,2),expense=round(total,2),profit=round(revenue-total,2),break_even=round(total/sale,2) if sale else None,low=round(revenue*.8-total,2),high=round(revenue*1.2-total,2))

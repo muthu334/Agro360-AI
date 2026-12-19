@@ -1,4 +1,20 @@
-# Agro360 AI — future hardware integration
+# From forecasts to field measurements
+
+**Current release.** A forecast helps a farmer plan tomorrow’s inspection. A weather station would answer a different question — how much rain actually fell at this location? Comparing the two could help a farmer review the water estimate after a local shower.
+
+## Proposed first pilot
+
+| Part | Measurement or task | Check before use |
+| --- | --- | --- |
+| [SHT31](https://sensirion.com/products/catalog/SHT31-DIS-F) in a ventilated radiation shield | Air temperature (°C) and relative humidity (%) | Compare with a reference instrument and keep the sensor away from direct sun and spray. |
+| [Tipping-bucket rain gauge](https://www.weather.gov/asos/TippingBucket.html) | Count tips and multiply by the calibrated mm per tip | Level the gauge, clear debris and compare totals against a manual gauge. |
+| [ESP32](https://documentation.espressif.com/ESP32_datasheet_en.pdf) with protected power supply and enclosure | Timestamp readings and tip counts, buffer data during outages and send over Wi-Fi | Check timestamps, duplicate records, battery life and signal coverage. Use a separate LoRa radio and gateway if required. |
+
+Start at one representative site. Mark each observation with its source and location. Compute daily maximum temperature, peak humidity and accumulated rain by local day in Asia/Kolkata. Keep partial-day observations separate from full-day forecasts. Missing data must remain unknown. Never add measured rain to forecast rain for the same interval.
+
+The current zone preview accepts temperature, humidity and soil moisture. Rainfall needs a new input and storage path. A future gateway should validate and authenticate observations before import. Keep the existing server local. Retain forecast ET0 because these three instruments alone cannot measure all its inputs.
+
+Compare observed and forecast values over wet and dry periods. Record missed alerts and false alarms against actual inspections. Consider a leaf-wetness sensor and crop-specific validation before making stronger claims. The farmer retains control of irrigation.
 
 ## Current working software
 The Crop analyzer uses weather forecasts, dates, user-reported observations and the soil-test recommendation entered by the farmer. The Sensor readiness page accepts a JSON array of readings. It provides a simulated three-zone example, checks units, thresholds and timestamps, and produces inspection priorities. The local POST endpoint `/api/sensor` processes this data but does not collect it continuously. The existing server binds to localhost only.

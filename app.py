@@ -113,6 +113,6 @@ class Handler(BaseHTTPRequestHandler):
   except (ValueError,KeyError,TypeError,OverflowError) as e: self.send({'error':str(e)},400)
   except Exception as e: print(type(e).__name__,str(e)); self.send({'error':'Internal error'},500)
 if __name__=='__main__':
- p=argparse.ArgumentParser(); p.add_argument('--port',type=int,default=8766); p.add_argument('--open',action='store_true'); a=p.parse_args(); init(); url=f'http://127.0.0.1:{a.port}'; server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler); print('Agro360 AI v6.0 at '+url,flush=True)
+ p=argparse.ArgumentParser(); p.add_argument('--port',type=int,default=8766); p.add_argument('--open',action='store_true'); a=p.parse_args(); init(); url=f'http://127.0.0.1:{a.port}'; server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler); print('Agro360 AI v6.1 at '+url,flush=True)
  if a.open: threading.Timer(1,lambda:webbrowser.open(url)).start()
  server.serve_forever()

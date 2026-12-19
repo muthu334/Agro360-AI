@@ -54,6 +54,7 @@ def forecast7(p):
  if not result or result[0]['date']!=str(today()): raise ValueError('Forecast for today is missing')
  return result
 def daily(d,fetch=forecast7):
+ from scout import outlook
  p=get('profile'); obs=get('observation'); targets=get('nutrients')
  if not p:return {'profile':None}
  date=today(); age=(date-dt.date.fromisoformat(p['planted'])).days
@@ -73,7 +74,7 @@ def daily(d,fetch=forecast7):
   try:
    a=maintenance.analyze(p|w|(active if w['date']==str(date) else {'stage':'auto','soil':'unknown','symptoms':'none'})|{'as_of':w['date']}); rows.append(w|a)
   except ValueError: continue
- return {'profile':p,'date':str(date),'age':age,'days_left':max(0,p['duration']-age),'harvest':str(dt.date.fromisoformat(p['planted'])+dt.timedelta(days=p['duration'])),'source':source,'warning':warning,'days':rows,'observation':obs,'nutrients':maintenance.nutrients(targets) if targets else None,'nutrient_inputs':targets}
+ return {'scouting':outlook(p['crop'],rows,active['symptoms']=='Leaf spots'),'profile':p,'date':str(date),'age':age,'days_left':max(0,p['duration']-age),'harvest':str(dt.date.fromisoformat(p['planted'])+dt.timedelta(days=p['duration'])),'source':source,'warning':warning,'days':rows,'observation':obs,'nutrients':maintenance.nutrients(targets) if targets else None,'nutrient_inputs':targets}
 def report_text(d):
  # Deliberately only explicit fertilizer-target lines, not raw soil nutrient values.
  text=str(d.get('text',''))[:20000]; result={}
